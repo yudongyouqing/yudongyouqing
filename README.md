@@ -17,18 +17,18 @@
 
 | 项目 | 工作 |
 | --- | --- |
-| MyGo [#1910](https://github.com/egoist/mygo/pull/1910) | 修复单实例锁的生命周期与并发启动问题；持续等待锁释放、兼容旧版实例的改进由上游整合至 #1909，以 Co-author 身份合入 main（#1910 因方案重叠关闭）。 |
-| Raven [#1309](https://github.com/EverMind-AI/Raven/pull/1309) / [#1321](https://github.com/EverMind-AI/Raven/pull/1321) | 头部摘要压缩不再吞掉只存在于旧消息里的插件 MCP notice：摘要成功后在当前问题重述最新生效的 notice，逐字尾部保证从本轮 runtime-context 问题信封之前起算；生成的参与者收到的 tool call 改投影成纯 `id`/`name`/`arguments` 映射，不再被序列化成 dataclass 字符串。 |
+| [MyGo #2408](https://github.com/egoist/mygo/pull/2408) | Windows 端在 `setUp` 按 profile 关闭 WebView2 通用自动填充（`ICoreWebView2Settings4.IsGeneralAutofillEnabled`），页面不再保存或提示表单输入历史，与 WKWebView / WebKitGTK 行为对齐；不含 `Settings4` 的旧运行时保持回退，无需新增公开 API。 |
+| [Raven #1489](https://github.com/EverMind-AI/Raven/pull/1489) | 结构化记录单轮结束原因：`LoopOutcome` 新增 `stopped_by`（含 `action_blocked` 等五类提前终止码）与 `failure`（模型错误分类或空回复类型），取最终尝试一次写入并贯通 hook `turn_end`、`session.turn` trace span、轨迹详情与导出页标签；关闭空回复恢复时的无工具空响应统一记为 `error`。 |
 | [teamai-cli #996](https://github.com/Tencent/teamai-cli/pull/996) | 代码图谱补上 Scala：采集器白名单 `.scala` 并标记 `Main.scala`/`App.scala` 为关键文件，新增 Scala 抽取器，Java/Scala 混合项目不再产出只含 Java 的图。 |
 | [3x-ui #6830](https://github.com/MHSanaei/3x-ui/pull/6830) | `XUI_ENABLE_FAIL2BAN=false` 不再导致客户端 IP 停止记录：env 变量只门控封禁执行，扫描与在线统计照常入库，Windows 路径同样停用。 |
-| [Aion #6](https://github.com/Games55k/Aion/pull/6) | 修复自动保存后的导航与退出清理：放弃修改后关闭详情或切页，后一次保存请求会被吞掉并在无关保存时触发；改为当前写入结束后执行并清除该次请求，保存中的任务不被移入回收站，退出与进程清理共用一次保存收尾与数据库关闭。 |
+| [FreeSWITCH #3201](https://github.com/signalwire/freeswitch/pull/3201) | partner uuid 读取带 `dup=TRUE`，bridged 通话每个 CNG 帧都把 `signal_bond` 重复分配进 session pool，静默腿（MOH/DTX）按帧率泄漏内存；改 `dup=FALSE` 在 `profile_mutex` 锁内直读。修复方案由维护者整合至 #3311 合入（#3201 随之关闭，未署 Co-author）。 |
 
 ### 待合并
 
 | 项目 | 工作 |
 | --- | --- |
-| [MyGo #1970](https://github.com/egoist/mygo/pull/1970) | `.view` 标记文件编译成普通 `View(c *ui.Context)` Go 方法（#1457 第一阶段）：UI 树进标记、状态与逻辑留在 Go；从应用 `ui` export data 读取构造器与事件查询，`go/types` 解析名字，写盘前逐个类型检查候选输出，`mygo generate` 与 CLI 编译前自动运行。 |
-| [River #1604](https://github.com/riverqueue/river/pull/1604) | 给 `JobCompleteTx` 事务完成示例补一个可运行的 worker 测试：worker 的数据库字段改成只含 `Begin(ctx) (pgx.Tx, error)` 的接口，生产示例从连接池开事务，测试用 `rivertest.Worker` 把外层测试事务注入同一个 worker、经保存点访问未提交的任务；在 worker 返回前断言任务已变为 `completed`，避免自动完成掩盖 `JobCompleteTx` 未生效。 |
+| [tailcat #209](https://github.com/tailscale/tailcat/pull/209) | 修复服务端以相同密钥重启后 `tailcat forward` 客户端拨号无法恢复（#159）：空闲期每 30s 周期重注册并给拨号加超时重注册以重建服务端 peer 状态，收到确认后先重跑 WireGuard 握手与端点通告再唤醒拨号器，同时串行化惰性启动与关闭并保留实例 ID 以失效旧直连路径。 |
+| [Paseo #10931](https://github.com/getpaseo/paseo/pull/10931) | 修复 PowerShell 7 默认 Windows 参数模式在进入 `paseo.cmd` 前剥离引号并按换行截断参数（#5589）：打包版 Windows CLI 启动器改为转发原始命令行的控制台 `.exe` stub（配 `paseo.target`），向 GUI 子系统主程序透传重定向标准流与退出码，支持运行中改名热替换及旧 `.cmd` 自动迁移。 |
 
 
 ## 最近文章 ✍️
