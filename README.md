@@ -17,7 +17,7 @@
 
 | 项目 | 工作 |
 | --- | --- |
-| [MyGo #2408](https://github.com/egoist/mygo/pull/2408) | Windows 端在 `setUp` 按 profile 关闭 WebView2 通用自动填充（`ICoreWebView2Settings4.IsGeneralAutofillEnabled`），页面不再保存或提示表单输入历史，与 WKWebView / WebKitGTK 行为对齐；不含 `Settings4` 的旧运行时保持回退，无需新增公开 API。 |
+| MyGo [#4752](https://github.com/egoist/mygo/pull/4752) / [#4753](https://github.com/egoist/mygo/pull/4753) | 文本选区边缘滚动（`edgeScroll.drag`）：虚拟化容器将 `follow` 延后到 `e.beforeLayout`（配单飞 `waiting` 保护与 `alive`/`on` 校验），修复新滚入行落后一帧及到顶漏选首行（#4363）；新增 `engine.common` 从包裹选区两端的内层容器起按轴向外查找，支持 `Selectable` 内部嵌套滚动容器边缘滚动（#4364）。 |
 | [Raven #1489](https://github.com/EverMind-AI/Raven/pull/1489) | 结构化记录单轮结束原因：`LoopOutcome` 新增 `stopped_by`（含 `action_blocked` 等五类提前终止码）与 `failure`（模型错误分类或空回复类型），取最终尝试一次写入并贯通 hook `turn_end`、`session.turn` trace span、轨迹详情与导出页标签；关闭空回复恢复时的无工具空响应统一记为 `error`。 |
 | [teamai-cli #996](https://github.com/Tencent/teamai-cli/pull/996) | 代码图谱补上 Scala：采集器白名单 `.scala` 并标记 `Main.scala`/`App.scala` 为关键文件，新增 Scala 抽取器，Java/Scala 混合项目不再产出只含 Java 的图。 |
 | [3x-ui #6830](https://github.com/MHSanaei/3x-ui/pull/6830) | `XUI_ENABLE_FAIL2BAN=false` 不再导致客户端 IP 停止记录：env 变量只门控封禁执行，扫描与在线统计照常入库，Windows 路径同样停用。 |
@@ -27,8 +27,8 @@
 
 | 项目 | 工作 |
 | --- | --- |
+| [MyGo #4755](https://github.com/egoist/mygo/pull/4755) | 去除 `ui/touch.go` 中 `dragsPress`/`takesVerticalDrag` 的宽高比启发式（#4416），经共享 `fingers.drags` 让未显式声明 `DragAxis`/`DragWhere` 的 `OnPointer` 元素无视形状将触摸拖动让渡给可滚动外层容器；并补全非固定 `Table` 表头（`panX`）与缩放态 `mobile.Zoomable` 的轴声明。 |
 | [tailcat #209](https://github.com/tailscale/tailcat/pull/209) | 修复服务端以相同密钥重启后 `tailcat forward` 客户端拨号无法恢复（#159）：空闲期每 30s 周期重注册并给拨号加超时重注册以重建服务端 peer 状态，收到确认后先重跑 WireGuard 握手与端点通告再唤醒拨号器，同时串行化惰性启动与关闭并保留实例 ID 以失效旧直连路径。 |
-| [Paseo #10931](https://github.com/getpaseo/paseo/pull/10931) | 修复 PowerShell 7 默认 Windows 参数模式在进入 `paseo.cmd` 前剥离引号并按换行截断参数（#5589）：打包版 Windows CLI 启动器改为转发原始命令行的控制台 `.exe` stub（配 `paseo.target`），向 GUI 子系统主程序透传重定向标准流与退出码，支持运行中改名热替换及旧 `.cmd` 自动迁移。 |
 
 
 ## 最近文章 ✍️
